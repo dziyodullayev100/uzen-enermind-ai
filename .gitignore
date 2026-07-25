@@ -1,0 +1,49 @@
+# Secret Environment Files & Certificates (NEVER COMMIT TO GIT)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.pem
+*.key
+*.crt
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+ENV/
+*.sqlite3
+*.db
+.coverage
+
+# Node.js & Frontend Build Outputs
+node_modules/
+dist/
+build/
+.output/
+.vite/
+coverage/
+
+# Test Evidence Artifacts & Screenshots (DO NOT COMMIT LARGE/SENSITIVE ARTIFACTS)
+cookies_proof.json
+*_audit.json
+*_audit.txt
+*.png
+*.zip
+
+# IDE & OS Garbage
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary Extracted Zip
+extracted/
+
+# PostgreSQL Automated Backup Dumps
+backups/
+*.sql.gz

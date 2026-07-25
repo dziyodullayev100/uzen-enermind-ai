@@ -1,0 +1,192 @@
+/* ── Google Fonts: Inter & Material Symbols (must be first @import) ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+@import "tailwindcss";
+
+/* ============================================================
+   UZEN EnerMind AI — Tailwind v4 Theme (CSS-native config)
+   Stitch original dizayniga to'liq mos ranglar, spacing, tipografiya
+   ============================================================ */
+
+@theme {
+  /* ── Custom Color Tokens (Stitch original Material Design 3) ── */
+  --color-primary:                    #a04100;
+  --color-on-primary:                 #ffffff;
+  --color-primary-container:          #ff7a2f;
+  --color-on-primary-container:       #612400;
+  --color-primary-fixed:              #ffdbcc;
+  --color-primary-fixed-dim:          #ffb693;
+  --color-on-primary-fixed:           #351000;
+  --color-on-primary-fixed-variant:   #7a3000;
+
+  --color-secondary:                  #924b15;
+  --color-on-secondary:               #ffffff;
+  --color-secondary-container:        #ffa366;
+  --color-on-secondary-container:     #773700;
+  --color-secondary-fixed:            #ffdbc7;
+  --color-secondary-fixed-dim:        #ffb689;
+  --color-on-secondary-fixed:         #311300;
+  --color-on-secondary-fixed-variant: #733500;
+
+  --color-tertiary:                   #006684;
+  --color-on-tertiary:                #ffffff;
+  --color-tertiary-container:         #00aedd;
+  --color-on-tertiary-container:      #003d4f;
+  --color-tertiary-fixed:             #bde9ff;
+  --color-tertiary-fixed-dim:         #65d3ff;
+  --color-on-tertiary-fixed:          #001f2a;
+  --color-on-tertiary-fixed-variant:  #004d64;
+
+  --color-error:                      #ba1a1a;
+  --color-on-error:                   #ffffff;
+  --color-error-container:            #ffdad6;
+  --color-on-error-container:         #93000a;
+
+  --color-background:                 #fff8f6;
+  --color-on-background:              #251913;
+  --color-surface:                    #fff8f6;
+  --color-on-surface:                 #251913;
+  --color-surface-variant:            #f5ded4;
+  --color-on-surface-variant:         #584238;
+  --color-surface-bright:             #fff8f6;
+  --color-surface-dim:                #ecd5cc;
+  --color-surface-tint:               #a04100;
+
+  --color-surface-container-lowest:   #ffffff;
+  --color-surface-container-low:      #fff1eb;
+  --color-surface-container:          #ffeae1;
+  --color-surface-container-high:     #fbe3da;
+  --color-surface-container-highest:  #f5ded4;
+
+  --color-outline:                    #8c7166;
+  --color-outline-variant:            #dfc0b2;
+  --color-inverse-surface:            #3b2d27;
+  --color-inverse-on-surface:         #ffede6;
+  --color-inverse-primary:            #ffb693;
+
+  /* ── Custom Spacing Tokens (Stitch original) ── */
+  --spacing-card-padding:     16px;
+  --spacing-section-spacing:  24px;
+  --spacing-element-gap:      8px;
+  --spacing-card-gap:         12px;
+  --spacing-container-margin: 20px;
+
+  /* ── Border Radius Tokens ── */
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg:      0.5rem;
+  --radius-xl:      0.75rem;
+  --radius-2xl:     1rem;
+  --radius-full:    9999px;
+
+  /* ── Font Families (all map to Inter) ── */
+  --font-family-sans:                   "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-family-inter:                  "Inter", ui-sans-serif, sans-serif;
+  --font-family-body-main:              "Inter", ui-sans-serif, sans-serif;
+  --font-family-dashboard-title:        "Inter", ui-sans-serif, sans-serif;
+  --font-family-dashboard-title-mobile: "Inter", ui-sans-serif, sans-serif;
+  --font-family-section-header:         "Inter", ui-sans-serif, sans-serif;
+  --font-family-nav-tab:                "Inter", ui-sans-serif, sans-serif;
+  --font-family-data-point:             "Inter", ui-sans-serif, sans-serif;
+  --font-family-label-regular:          "Inter", ui-sans-serif, sans-serif;
+
+  /* ── Font Size Tokens (Stitch original scale) ── */
+  --font-size-dashboard-title:          36px;
+  --font-size-dashboard-title-mobile:   28px;
+  --font-size-section-header:           16px;
+  --font-size-nav-tab:                  14px;
+  --font-size-data-point:               24px;
+  --font-size-body-main:                14px;
+  --font-size-label-regular:            12px;
+}
+
+/* ── Base styles ── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFF8F4;
+    color: #251913;
+    font-family: 'Inter', ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Material Symbols proper rendering */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: inherit;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+/* ── Stitch Custom Component Classes (outside @layer to prevent purging) ── */
+
+/* Hero gradient card — Home sahifadagi asosiy banner */
+.hero-gradient {
+  background: linear-gradient(135deg, #FF7A2F 0%, #FFA366 100%) !important;
+}
+
+/* Wavy SVG overlay — Hero card ichidagi to'lqin effekti */
+.wavy-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' fill-opacity='0.2' d='M0,192L48,202.7C96,213,192,235,288,218.7C384,203,480,149,576,144C672,139,768,181,864,202.7C960,224,1056,224,1152,197.3C1248,171,1344,117,1392,90.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") !important;
+  background-position: bottom !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Icon circle — Asosiy Ko'rsatkichlar iconlari */
+.icon-circle {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 122, 47, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated blob shape — Splash screen */
+.blob-bg {
+  animation: pulse-blob 4s ease-in-out infinite;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+/* Analytics chart gradient fill */
+.chart-gradient {
+  background: linear-gradient(180deg, rgba(255, 122, 47, 0.4) 0%, rgba(255, 122, 47, 0) 100%);
+}
+
+/* Hide scrollbar — Analytics filter tabs */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Keyframe Animations ── */
+@keyframes pulse-blob {
+  0%   { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: scale(1); }
+  50%  { border-radius: 60% 40% 30% 70% / 60% 50% 40% 50%; transform: scale(1.02); }
+  100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: scale(1); }
+}

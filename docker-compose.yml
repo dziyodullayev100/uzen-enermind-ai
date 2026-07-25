@@ -1,0 +1,63 @@
+services:
+  # 1. Production PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: uzen_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-uzen_db}
+      POSTGRES_USER: ${POSTGRES_USER:-uzen_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-uzen_admin} -d ${POSTGRES_DB:-uzen_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. FastAPI Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: uzen_backend
+    restart: always
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-uzen_admin}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-uzen_db}
+      SECRET_KEY: ${SECRET_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 3. AI Prediction & Anomaly Microservice
+  ai_service:
+    build:
+      context: ./ai_service
+      dockerfile: Dockerfile
+    container_name: uzen_ai_service
+    restart: always
+    ports:
+      - "8001:8001"
+
+  # 4. React + Tailwind + Recharts Frontend Web App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: uzen_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+      - ai_service
+
+volumes:
+  postgres_data:
