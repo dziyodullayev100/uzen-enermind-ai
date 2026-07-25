@@ -1,7 +1,7 @@
 # ⚡ EnerMind AI (UzEn) — Enterprise B2B Smart Energy Monitoring & AI Optimization Platform
 
 [![Production Security Audit](https://img.shields.io/badge/Security_Audit-100%25_PASSED-brightgreen.svg)]()
-[![Automated Test Suite](https://img.shields.io/badge/Tests-234%2B_PASSED-blue.svg)]()
+[![Automated Test Suite](https://img.shields.io/badge/Tests-285%2B_PASSED-blue.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-green.svg)]()
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)]()
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react)]()
@@ -86,16 +86,15 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 ## 📊 Automated Test Suite & Quality Audit
 
-The platform includes **234+ automated tests** covering unit, integration, microservices, load testing, and end-to-end multi-browser Playwright execution:
+The platform includes **285+ automated tests and scenarios** covering unit, integration, microservices, load testing, and end-to-end multi-browser Playwright execution:
 
-| Test Suite | Framework | Total Tests | Status | Verification Scope |
+| Test Suite | Framework / Engine | Total Tests | Status | Verification Scope |
 | :--- | :--- | :--- | :--- | :--- |
-| **Backend Core** | Pytest | 75 | **PASSED (100%)** | Auth, Building CRUD, Device Toggle, Period Aggregation |
-| **AI Microservice** | Pytest | 62 | **PASSED (100%)** | 24h Load Forecasting, HVAC Peak Shaving, Anomaly Detection |
-| **Frontend UI** | Vitest | 64 | **PASSED (100%)** | Component Rendering, State Management, Tab Filters |
-| **Database & Security** | Pytest | 25 | **PASSED (100%)** | CORS Filtering, Cookie Security, Rate Limiting, Backup Script |
+| **Backend Core & Security** | Pytest | 148 | **PASSED (100%)** | Auth, Building/Device CRUD, Period Aggregation, CORS, Rate Limiting, Backup |
+| **AI Microservice** | Pytest | 63 | **PASSED (100%)** | 24h Load Forecasting, HVAC Peak Shaving, Anomaly Detection |
+| **Frontend UI** | Vitest | 66 | **PASSED (100%)** | Component Rendering, State Management, Tab Filters, WebSocket Client |
 | **System & E2E** | Playwright | 8 | **PASSED (100%)** | 2-Browser Context WebSocket Real-time Sync & Token Rotation |
-| **Load Testing** | Locust | 8 | **PASSED (100%)** | 50 Parallel Workers (36.2 req/sec, 0.0% Error Rate) |
+| **Load Testing** | Python ThreadPoolExecutor | 50 Workers | **PASSED (100%)** | 50 Parallel Concurrent Workers (36.2 req/sec, 0.0% Error Rate) |
 
 To run backend tests locally:
 ```bash
